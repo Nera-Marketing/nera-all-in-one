@@ -24,6 +24,12 @@ Unified manager for Nera internal plugins + licensing. Loads feature modules gat
 
 == Changelog ==
 
+= 1.0.5 =
+* Maintenance release to test the in-dashboard update.
+
+= 1.0.4 =
+* Fixed update check failing with a missing Parsedown class: release zips now include the update checker's bundled vendor folder.
+
 = 1.0.3 =
 * Added the Credit Page plugin to the catalog.
 * Plugin details popup: an "Edit page" button for plugins with a hidden editor, shown while the plugin is active.
