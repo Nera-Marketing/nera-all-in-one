@@ -92,8 +92,8 @@ echo "▶ Copying plugin files..."
 if command -v rsync >/dev/null 2>&1; then
 	rsync -a \
 		--exclude='.git' \
-		--exclude='node_modules' \
-		--exclude='vendor' \
+		--exclude='/node_modules' \
+		--exclude='/vendor' \
 		--exclude='release.sh' \
 		--exclude='.DS_Store' \
 		--exclude='*.bak' \
