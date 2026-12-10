@@ -170,6 +170,19 @@
       "deps": []
     },
     {
+      "id": "live-draw",
+      "name": "Live Draw",
+      "tagline": "Verifiable live draw for competitions: stage player, public verify page and a results ledger.",
+      "icon": "🎬",
+      "accent": "#7c3aed",
+      "min_tier": "pro",
+      "slug": "nera-live-draw-plugin",
+      "main_file": "nera-live-draw-plugin.php",
+      "gh_repo": "Nera-Marketing/nera-live-draw",
+      "edit_url": "admin.php?page=nera-live-draw-results",
+      "deps": ["woocommerce"]
+    },
+    {
       "id": "credit-page",
       "name": "Credit Page",
       "tagline": "Serves the Nera Marketing credit page at the attribution URL.",
