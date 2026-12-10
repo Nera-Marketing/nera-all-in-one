@@ -67,7 +67,10 @@ final class Plugin_Visibility {
 	 */
 	public function init() {
 		add_filter( 'all_plugins', array( $this, 'filter_plugin_list' ) );
-		add_filter( 'site_transient_update_plugins', array( $this, 'filter_update_transient' ) );
+		// Late priority on purpose: every Nera plugin runs its own update checker (injects its update on this same filter at
+		// priority 10). AIO loads first, so a priority-10 filter here would run BEFORE plugins loaded after it (e.g. nera-live-draw)
+		// and their update would still show on Dashboard → Updates.
+		add_filter( 'site_transient_update_plugins', array( $this, 'filter_update_transient' ), 9999 );
 	}
 
 	// -------------------------------------------------------------------------
