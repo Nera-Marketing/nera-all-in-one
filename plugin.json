@@ -1,15 +1,15 @@
 {
 	"name": "Nera All In One",
 	"slug": "nera-all-in-one",
-	"version": "1.0.6",
+	"version": "1.0.7",
 	"homepage": "https://github.com/Nera-Marketing/nera-all-in-one",
-	"download_url": "https://github.com/Nera-Marketing/nera-all-in-one/releases/download/v1.0.6/nera-all-in-one-1.0.6.zip",
+	"download_url": "https://github.com/Nera-Marketing/nera-all-in-one/releases/download/v1.0.7/nera-all-in-one-1.0.7.zip",
 	"author": "Nera",
 	"author_homepage": "https://github.com/Nera-Marketing",
 	"requires": "6.0",
 	"tested": "6.8",
 	"requires_php": "7.4",
-	"last_updated": "2026-12-10 00:07:53",
+	"last_updated": "2026-12-10 00:19:14",
 	"upgrade_notice": "Update to the latest release for bug fixes and catalog improvements.",
 	"sections": {
 		"description": "<p>Unified manager for Nera internal plugins + licensing. Loads feature modules gated by license tier.</p>",
