@@ -127,14 +127,14 @@ final class Dashboard {
 
 		$is_manager = Managers::is_manager();
 
-		// Mutating nonces are withheld from non-managers (read-only
-		// dashboard); admin.js already no-ops on missing keys.
+		// Install, remove and repo nonces are withheld from non-managers;
+		// admin.js already no-ops on missing keys.
 		wp_localize_script(
 			'nera-aio-admin',
 			'neraAioAdmin',
 			array(
 				'ajaxurl'         => admin_url( 'admin-ajax.php' ),
-				'toggleNonce'     => $is_manager ? wp_create_nonce( 'nera_aio_toggle' ) : '',
+				'toggleNonce'     => current_user_can( 'activate_plugins' ) ? wp_create_nonce( 'nera_aio_toggle' ) : '',
 				'installNonce'    => $is_manager ? wp_create_nonce( 'nera_aio_install' ) : '',
 				'detailsNonce'    => wp_create_nonce( 'nera_aio_details' ),
 				'removeNonce'     => $is_manager ? wp_create_nonce( 'nera_aio_remove' ) : '',

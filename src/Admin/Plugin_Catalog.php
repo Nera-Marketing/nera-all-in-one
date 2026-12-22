@@ -522,8 +522,8 @@ final class Plugin_Catalog {
 	 *
 	 * Server mirrors the gate: Install/Update require entitlement
 	 * (Install_Controller); disabling via the toggle never does (Module_Toggle).
-	 * All mutating controls additionally require a manager user — non-managers
-	 * see disabled switches / muted hints (read-only dashboard).
+	 * The switch needs the activate_plugins capability; Install/Update also need
+	 * a manager user, so non-managers see muted hints instead.
 	 *
 	 * Public: reused by the Manage screen's table rows.
 	 *
@@ -540,7 +540,7 @@ final class Plugin_Catalog {
 
 		// Wrapped module (e.g. age-gate) — usable without installing anything.
 		if ( 'module' === $kind ) {
-			self::switch_html( $entry['id'], $kind, self::is_on( $entry, $e, $r ), $readonly );
+			self::switch_html( $entry['id'], $kind, self::is_on( $entry, $e, $r ), ! current_user_can( 'activate_plugins' ) );
 			return;
 		}
 
@@ -548,7 +548,7 @@ final class Plugin_Catalog {
 		// Update lookup is skipped for read-only viewers (it hits the GitHub
 		// API and they can't act on it anyway).
 		if ( 'plugin' === $kind ) {
-			self::switch_html( $entry['id'], $kind, self::is_on( $entry, $e, $r ), $readonly );
+			self::switch_html( $entry['id'], $kind, self::is_on( $entry, $e, $r ), ! current_user_can( 'activate_plugins' ) );
 			if ( ! $readonly ) {
 				self::update_html( $entry );
 			}
@@ -619,7 +619,7 @@ final class Plugin_Catalog {
 	 * @param string $id       Catalog entry id (sent back on toggle).
 	 * @param string $kind     'plugin' | 'module' (data attribute, informational).
 	 * @param bool   $on       Current state.
-	 * @param bool   $disabled Render inert (read-only viewers). Disabled inputs
+	 * @param bool   $disabled Render inert (no activate_plugins capability). Disabled inputs
 	 *                         never fire 'change', so admin.js needs no change.
 	 * @return void
 	 */
