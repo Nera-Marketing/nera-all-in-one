@@ -9,7 +9,7 @@ use Nera\AllInOne\Entitlements\Entitlements;
 use Nera\AllInOne\License\License_Client;
 use Nera\AllInOne\License\License_Store;
 use Nera\AllInOne\Modules\Module_Registry;
-use Nera\AllInOne\Support\Guard;
+use Nera\AllInOne\Support\Plugin_Lock;
 use Nera\AllInOne\Support\Logger;
 
 defined( 'ABSPATH' ) || exit;
@@ -64,10 +64,10 @@ final class Plugin {
 		$this->entitlements = new Entitlements( $this->license );
 		$this->registry     = new Module_Registry( $this->entitlements );
 
-		// Manager-account + self-deactivation protection. Must register outside
-		// is_admin() so REST/XML-RPC user endpoints are covered too.
-		if ( class_exists( Guard::class ) ) {
-			Guard::init();
+		// Catalog-plugin lock for non-managers. Outside is_admin() so REST and
+		// bulk endpoints are covered too.
+		if ( class_exists( Plugin_Lock::class ) ) {
+			Plugin_Lock::init();
 		}
 
 		$this->register_modules();
