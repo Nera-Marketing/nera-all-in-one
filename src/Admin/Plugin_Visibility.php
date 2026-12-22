@@ -66,7 +66,6 @@ final class Plugin_Visibility {
 	 * @return void
 	 */
 	public function init() {
-		add_filter( 'all_plugins', array( $this, 'filter_plugin_list' ) );
 		// Late priority on purpose: every Nera plugin runs its own update checker (injects its update on this same filter at
 		// priority 10). AIO loads first, so a priority-10 filter here would run BEFORE plugins loaded after it (e.g. nera-live-draw)
 		// and their update would still show on Dashboard → Updates.
@@ -76,28 +75,6 @@ final class Plugin_Visibility {
 	// -------------------------------------------------------------------------
 	// Filters
 	// -------------------------------------------------------------------------
-
-	/**
-	 * Remove hidden Nera plugins from the plugins.php list table. The
-	 * All/Active/Inactive view counts derive from this filtered list, so they
-	 * adjust automatically.
-	 *
-	 * @param array $plugins Map of plugin_file => plugin data.
-	 * @return array
-	 */
-	public function filter_plugin_list( $plugins ) {
-		if ( self::show_all() || ! is_array( $plugins ) ) {
-			return $plugins;
-		}
-
-		foreach ( array_keys( $plugins ) as $file ) {
-			if ( self::is_hidden( $file ) ) {
-				unset( $plugins[ $file ] );
-			}
-		}
-
-		return $plugins;
-	}
 
 	/**
 	 * Strip hidden Nera plugins' pending updates from the update transient so
