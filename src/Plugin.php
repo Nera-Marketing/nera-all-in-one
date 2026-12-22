@@ -103,7 +103,6 @@ final class Plugin {
 
 		$screens = array(
 			'\\Nera\\AllInOne\\Admin\\Dashboard',
-			'\\Nera\\AllInOne\\Admin\\Manage_Screen',
 			'\\Nera\\AllInOne\\Admin\\Module_Toggle',
 			'\\Nera\\AllInOne\\Admin\\Install_Controller',
 			'\\Nera\\AllInOne\\Admin\\Repo_Add_Controller',
