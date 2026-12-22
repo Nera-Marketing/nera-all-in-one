@@ -14,8 +14,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-use YahnisElsts\PluginUpdateChecker\v5p5\Vcs\GitHubApi;
-
 // --- Constants ---------------------------------------------------------------
 define( 'NERA_AIO_VERSION', '1.0.8' );
 define( 'NERA_AIO_FILE', __FILE__ );
@@ -59,71 +57,30 @@ if ( ! defined( 'NERA_AIO_LICENSE_PUBKEY' ) ) {
 
 require_once NERA_AIO_DIR . 'inc/upgrade-temp-backup-helper.php';
 
-/**
- * GitHub updates (Plugin Update Checker v5.5). On by default when `lib/plugin-update-checker/load-v5p5.php` exists.
- *
- * Disable only if the repo is missing or you are developing without GitHub:
- *   define( 'NERA_AIO_DISABLE_GITHUB_UPDATES', true );
- *
- * Private repo: `define( 'NERA_AIO_GITHUB_TOKEN', 'ghp_...' );`
- * Custom URL: `define( 'NERA_AIO_GITHUB_REPO_URL', 'https://github.com/Owner/repo/' );` or filter `nera_aio_github_repo_url`.
- *
- * PUC reads the `Version` header in this file from the GitHub ref it selects (not the tag name alone). If the
- * remote header is older than the release, WordPress can show "up to date". Bump `Version` and `NERA_AIO_VERSION`
- * for every release, then tag/push to match.
- *
- * GitHub `GET /repos/.../releases/latest` returns 404 when there is no GitHub "latest" stable release. A custom
- * `setReleaseFilter` callback (always true) plus `maxReleases` > 1 makes `GitHubApi` use `GET .../releases?per_page=...`
- * instead of `/latest`. Releases must not be drafts; GitHub "pre-release" flags are skipped via `RELEASE_FILTER_SKIP_PRERELEASE`.
- *
- * The 4th argument to `PucFactory::buildUpdateChecker` is the check interval in hours (here: 6), not a release count.
- *
- * PUC loads the remote `readme.txt` only when a `readme.txt` is already present in the installed plugin (see
- * `readmeTxtExistsLocally()` in the library). Keep `readme.txt` in the package and bump `Stable tag` on each release
- * (`release.sh` syncs it with the release version). `plugin.json` is optional metadata for a *self-hosted* JSON
- * update URL; it is not used when the metadata URL is the GitHub repository (default).
- *
- * @link https://github.com/YahnisElsts/plugin-update-checker
- * @link https://github.com/Nera-Marketing/nera-all-in-one/
- */
-if ( ! defined( 'NERA_AIO_DISABLE_GITHUB_UPDATES' ) || ! NERA_AIO_DISABLE_GITHUB_UPDATES ) {
-	$nera_aio_github_repo_default = 'https://github.com/Nera-Marketing/nera-all-in-one/';
-	if ( defined( 'NERA_AIO_GITHUB_REPO_URL' ) && is_string( NERA_AIO_GITHUB_REPO_URL ) && NERA_AIO_GITHUB_REPO_URL !== '' ) {
-		$nera_aio_github_repo_default = NERA_AIO_GITHUB_REPO_URL;
-	}
-	$nera_aio_github_repo = apply_filters( 'nera_aio_github_repo_url', $nera_aio_github_repo_default );
-
-	$nera_aio_puc_loader = NERA_AIO_DIR . 'lib/plugin-update-checker/load-v5p5.php';
-	if ( is_readable( $nera_aio_puc_loader ) ) {
-		require_once $nera_aio_puc_loader;
-		// Fourth argument: check period in hours (PUC default is 12).
-		$nera_aio_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-			$nera_aio_github_repo,
-			__FILE__,
-			'nera-all-in-one',
-			6
-		);
-		$nera_aio_update_checker->setBranch( 'main' );
-
-		if ( defined( 'NERA_AIO_GITHUB_TOKEN' ) && is_string( NERA_AIO_GITHUB_TOKEN ) && NERA_AIO_GITHUB_TOKEN !== '' ) {
-			$nera_aio_update_checker->setAuthentication( NERA_AIO_GITHUB_TOKEN );
+// --- Updates disabled ---------------------------------------------------------
+// This install never checks for or offers a newer version: no update checker,
+// no WordPress update entry, no auto-update.
+add_filter(
+	'auto_update_plugin',
+	static function ( $update, $item ) {
+		if ( is_object( $item ) && isset( $item->plugin ) && plugin_basename( NERA_AIO_FILE ) === $item->plugin ) {
+			return false;
 		}
-
-		$nera_aio_puc_vcs = $nera_aio_update_checker->getVcsApi();
-		if ( $nera_aio_puc_vcs instanceof GitHubApi ) {
-			// Force paginated /releases (see docblock): custom filter + maxReleases > 1.
-			$nera_aio_puc_vcs->setReleaseFilter(
-				static function ( $version_number, $release_object ) {
-					unset( $version_number, $release_object );
-					return true;
-				},
-				\YahnisElsts\PluginUpdateChecker\v5p5\Vcs\Api::RELEASE_FILTER_SKIP_PRERELEASE,
-				20
-			);
-			$nera_aio_puc_vcs->enableReleaseAssets();
+		return $update;
+	},
+	10,
+	2
+);
+add_filter(
+	'site_transient_update_plugins',
+	static function ( $value ) {
+		$file = plugin_basename( NERA_AIO_FILE );
+		if ( is_object( $value ) && isset( $value->response ) && is_array( $value->response ) ) {
+			unset( $value->response[ $file ] );
 		}
+		return $value;
 	}
-}
+);
 
 /**
  * Core-style update notice on admin screens other than Plugins (there, WordPress prints the yellow inline row).
