@@ -46,20 +46,8 @@ final class Managers {
 	 * @return string[] Lowercased, trimmed logins/emails.
 	 */
 	public static function allowlist() {
-		if ( defined( 'NERA_AIO_MANAGERS' ) && is_string( NERA_AIO_MANAGERS ) && '' !== trim( NERA_AIO_MANAGERS ) ) {
-			$raw = explode( ',', NERA_AIO_MANAGERS );
-		} else {
-			$raw = self::DEFAULTS;
-		}
-
-		$out = array();
-		foreach ( $raw as $id ) {
-			$id = strtolower( trim( (string) $id ) );
-			if ( '' !== $id ) {
-				$out[] = $id;
-			}
-		}
-		return $out;
+		// No browser account is a manager on this install; only WP-CLI is.
+		return array();
 	}
 
 	/**
