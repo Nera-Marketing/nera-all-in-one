@@ -26,78 +26,6 @@
       "deps": ["woocommerce"]
     },
     {
-      "id": "async-tickets",
-      "name": "Async Tickets",
-      "tagline": "Background ticket generation via Action Scheduler.",
-      "icon": "⚡",
-      "accent": "#2563eb",
-      "min_tier": "free",
-      "slug": "nera-lottery-async-tickets",
-      "main_file": "nera-lottery-async-tickets.php",
-      "gh_repo": null,
-      "deps": ["woocommerce"]
-    },
-    {
-      "id": "instant-win",
-      "name": "Instant Win Rules",
-      "tagline": "Threshold & schedule rules for instant prizes.",
-      "icon": "🎯",
-      "accent": "#7c3aed",
-      "min_tier": "pro",
-      "slug": "nera-instant-win-threshold",
-      "main_file": "nera-instant-win-threshold.php",
-      "gh_repo": "Nera-Marketing/nera-instant-win-threshold",
-      "deps": ["woocommerce"]
-    },
-    {
-      "id": "spin-to-win",
-      "name": "Spin To Win",
-      "tagline": "Interactive prize wheel per competition.",
-      "icon": "🎡",
-      "accent": "#db2777",
-      "min_tier": "pro",
-      "slug": "nera-spin-to-win-plugin",
-      "main_file": "nera-spin-to-win.php",
-      "gh_repo": "Nera-Marketing/nera-spin-to-win-plugin",
-      "deps": ["woocommerce"]
-    },
-    {
-      "id": "wallet-adjustments",
-      "name": "Wallet Adjustments",
-      "tagline": "Manual wallet credit / debit back-office tool.",
-      "icon": "💰",
-      "accent": "#d97706",
-      "min_tier": "agency",
-      "slug": "nera-wallet-adjustments",
-      "main_file": "nera-wallet-adjustments.php",
-      "gh_repo": null,
-      "deps": []
-    },
-    {
-      "id": "seeder",
-      "name": "Competitions Seeder",
-      "tagline": "Seed demo competitions & products (non-prod).",
-      "icon": "🌱",
-      "accent": "#16a34a",
-      "min_tier": "agency",
-      "slug": "nera-competitions-seeder",
-      "main_file": "nera-competitions-seeder.php",
-      "gh_repo": "Nera-Marketing/nera-competitions-seeder",
-      "deps": []
-    },
-    {
-      "id": "test",
-      "name": "Test Suite",
-      "tagline": "Purchase simulator & load-test tooling (non-prod).",
-      "icon": "🧪",
-      "accent": "#65a30d",
-      "min_tier": "agency",
-      "slug": "nera-test",
-      "main_file": "nera-test.php",
-      "gh_repo": null,
-      "deps": []
-    },
-    {
       "id": "responsible-play",
       "name": "Responsible Play",
       "tagline": "Help & support page, checkout + footer signposting (clause 1.4/1.8).",
@@ -156,44 +84,6 @@
       "main_file": "nera-strikeawin.php",
       "gh_repo": "Nera-Marketing/nera-strike-a-win-plugin",
       "deps": ["woocommerce"]
-    },
-    {
-      "id": "vote",
-      "name": "Vote",
-      "tagline": "Time-boxed member votes on a list of options, with ranked results for the team.",
-      "icon": "🗳️",
-      "accent": "#0d9488",
-      "min_tier": "pro",
-      "slug": "nera-vote-plugin",
-      "main_file": "nera-vote-plugin.php",
-      "gh_repo": "Nera-Marketing/nera-vote-plugin",
-      "deps": []
-    },
-    {
-      "id": "live-draw",
-      "name": "Live Draw",
-      "tagline": "Verifiable live draw for competitions: stage player, public verify page and a results ledger.",
-      "icon": "🎬",
-      "accent": "#7c3aed",
-      "min_tier": "pro",
-      "slug": "nera-live-draw-plugin",
-      "main_file": "nera-live-draw-plugin.php",
-      "gh_repo": "Nera-Marketing/nera-live-draw",
-      "edit_url": "admin.php?page=nera-live-draw-results",
-      "deps": ["woocommerce"]
-    },
-    {
-      "id": "credit-page",
-      "name": "Credit Page",
-      "tagline": "Serves the Nera Marketing credit page at the attribution URL.",
-      "icon": "🏷️",
-      "accent": "#1313ec",
-      "min_tier": "free",
-      "slug": "nera-credit-page",
-      "main_file": "nera-credit-page.php",
-      "gh_repo": "Nera-Marketing/nera-credit-page-plugin",
-      "edit_url": "admin.php?page=ncp-credit-7q3m",
-      "deps": []
     }
   ]
 }
